@@ -10,9 +10,10 @@ plug on at startup and checks Wi-Fi, the local gateway, and internet connectivit
    - Shelly Wi-Fi status and DHCP address
    - Reachability of the local gateway
    - Reachability of `8.8.8.8`
-3. If a check fails, the script waits 15 minutes and retries once.
-4. If the second check also fails, the relay is disabled for 15 seconds.
-5. The relay is enabled again, followed by a 15-minute monitoring delay.
+3. If all checks pass, the script waits 15 minutes before checking again.
+4. If any check fails, the script waits 15 minutes and retries.
+5. If any check fails on the retry, the relay is disabled for 15 seconds.
+6. The relay is enabled again, followed by a 15-minute delay before the next check.
 
 ## Gateway address
 
