@@ -20,7 +20,7 @@ plug on at startup and checks Wi-Fi, the local gateway, and internet connectivit
 The script reads the DHCP-assigned IP address through `Wifi.GetStatus` and derives
 the gateway URL for a `/24` subnet by changing the final IPv4 octet to `1`.
 
-For example, `192.0.2.123` produces the assumed gateway `192.0.2.1`.
+For example, `192.168.0.123` produces the assumed gateway `192.168.0.1`.
 These addresses are examples; the script calculates the assumed gateway itself.
 Shelly's local RPC API does not expose the DHCP-assigned gateway address directly
 in the tested firmware.
