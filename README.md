@@ -24,6 +24,15 @@ These addresses are examples; the script calculates the assumed gateway itself.
 Shelly's local RPC API does not expose the DHCP-assigned gateway address directly
 in the tested firmware.
 
+## Internet check
+
+The internet check sends an HTTP request to `http://8.8.8.8/`. This avoids ICMP
+ping, which is not available through Shelly's script RPC in the tested firmware.
+
+The gateway and internet endpoints must respond to plain HTTP with a status code
+to be considered reachable. Firewalls or restrictive networks may need an
+appropriate local URL or proxy behavior.
+
 ## Installation
 
 On a Shelly Plus device:
@@ -36,12 +45,3 @@ On a Shelly Plus device:
 6. Start the script.
 
 The script does not need the Shelly's IP address configured in its code.
-
-## Internet check
-
-The internet check sends an HTTP request to `http://8.8.8.8/`. This avoids ICMP
-ping, which is not available through Shelly's script RPC in the tested firmware.
-
-The gateway and internet endpoints must respond to plain HTTP with a status code
-to be considered reachable. Firewalls or restrictive networks may need an
-appropriate local URL or proxy behavior.
