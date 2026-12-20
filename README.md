@@ -19,7 +19,8 @@ plug on at startup and checks Wi-Fi, the local gateway, and internet connectivit
 The script reads the DHCP-assigned IP address through `Wifi.GetStatus` and derives
 the gateway URL for a `/24` subnet by changing the final IPv4 octet to `1`.
 
-This matches an address such as `172.22.99.153` with gateway `172.22.99.1`.
+For example, `192.0.2.123` produces the assumed gateway `192.0.2.1`.
+Replace these documentation-only addresses with those used on your network.
 Shelly's local RPC API does not expose the DHCP-assigned gateway address directly
 in the tested firmware.
 
@@ -37,7 +38,7 @@ On a Shelly Plus device:
 The script can also be installed through the local RPC API:
 
 ```powershell
-$hostName = "172.22.99.153"
+$hostName = "192.0.2.123" # Replace with your Shelly's IP address.
 $code = Get-Content -Raw .\shelly-network-watchdog.js
 
 $create = Invoke-RestMethod `
