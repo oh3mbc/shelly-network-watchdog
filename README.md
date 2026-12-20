@@ -20,7 +20,7 @@ The script reads the DHCP-assigned IP address through `Wifi.GetStatus` and deriv
 the gateway URL for a `/24` subnet by changing the final IPv4 octet to `1`.
 
 For example, `192.0.2.123` produces the assumed gateway `192.0.2.1`.
-Replace these documentation-only addresses with those used on your network.
+These addresses are examples; the script calculates the assumed gateway itself.
 Shelly's local RPC API does not expose the DHCP-assigned gateway address directly
 in the tested firmware.
 
@@ -35,43 +35,7 @@ On a Shelly Plus device:
 5. Enable **Run on startup**.
 6. Start the script.
 
-The script can also be installed through the local RPC API:
-
-```powershell
-$hostName = "192.0.2.123" # Replace with your Shelly's IP address.
-$code = Get-Content -Raw .\shelly-network-watchdog.js
-
-$create = Invoke-RestMethod `
-  -Method Post `
-  -Uri "http://$hostName/rpc/Script.Create" `
-  -ContentType "application/json" `
-  -Body (@{name="Network Watchdog"} | ConvertTo-Json)
-
-$body = @{
-  id = $create.id
-  code = $code
-} | ConvertTo-Json -Compress -Depth 5
-
-Invoke-RestMethod `
-  -Method Post `
-  -Uri "http://$hostName/rpc/Script.PutCode" `
-  -ContentType "application/json" `
-  -Body $body
-
-$configBody = @{
-  id = $create.id
-  config = @{
-    name = "Network Watchdog"
-    enable = $true
-  }
-} | ConvertTo-Json -Compress -Depth 5
-
-Invoke-RestMethod `
-  -Method Post `
-  -Uri "http://$hostName/rpc/Script.SetConfig" `
-  -ContentType "application/json" `
-  -Body $configBody
-```
+The script does not need the Shelly's IP address configured in its code.
 
 ## Internet check
 
